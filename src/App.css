@@ -2,37 +2,98 @@
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.parentDiv{
   display: flex;
   flex-direction: column;
+}
+
+.sideBarAndBodyDiv{
+  display: flex;
+  flex-direction: row;
+  
+}
+
+.headerDiv{
+  display: flex;
+  height: 20vh;
+  padding:1%;
+  padding-left: 100px;
   align-items: center;
+  justify-content:start;
+  
+}
+
+.headerDiv p{
+  font-size: 35px;
+  font-weight: bold;
+  color: #84A98C;
+}
+
+.sideBarDiv{
+  display: flex;
+  flex-grow: 1;
+  justify-content:flex-start;
+  flex-direction: column;
+  padding: 50px;
+  padding-top: 0;
+  
+}
+
+#sidebarLinks{
+  text-decoration: none;
+  margin-bottom: 20px;
+  color: #354F52;
+  font-size: 17px;
+}
+
+.bodyDiv{
+  display: flex;
+  flex-grow: 10;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  box-shadow: 0px 0px 10px #c5c5c5;
+  border-radius: 10px 0px 0px 0px;
+  align-items: center;
+  height:75vh;
 }
 
-.App-link {
-  color: #61dafb;
+.bodyDiv img{
+  max-height: 400px;
+  max-width: 800px;
+  justify-content: center;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.accordian1{
+margin-bottom: 20px;
+  max-width: 400px;
 }
+
+.accordian2{
+  max-width: 400px;
+}
+
+.MuiTypography-root{
+  color: #354F52;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
