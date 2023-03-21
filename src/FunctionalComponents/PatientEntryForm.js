@@ -1,6 +1,6 @@
-import React,{ useState }from 'react'
+import React from 'react'
+import { useState }from 'react'
 import "./PatientEntryForm.css";
-
 const PatientEntryForm = () => {
   const [showPatientIdInput, setShowPatientIdInput] = useState(false);
   const [saveData,setSaveData]=useState({
@@ -17,7 +17,6 @@ const PatientEntryForm = () => {
     oldNew:'',
     mlc:'',
   });
-
 const onChangeHandler =(e)=>{
   setSaveData((preState)=>({
     ...preState,
@@ -25,7 +24,6 @@ const onChangeHandler =(e)=>{
   }));
 };
  console.log(saveData);
-
 const handleRadioChange = (event) => {
     const value = event.target.value;
     setShowPatientIdInput(value === "yes");
@@ -36,6 +34,7 @@ const handleRadioChange = (event) => {
     }
   };
   return (
+    <div>
     <div className="container">
       <div className="flex-parent-container">
         <div className="flex-personal-detail">
@@ -85,7 +84,6 @@ const handleRadioChange = (event) => {
               <label for="city">city:</label>
               <input type="text" name="city" onChange={onChangeHandler}></input>
             </div>
-
             <div className="patient-details-radio">
               <div for="oldpatient" className="old-new-patient">
                 <div className="label-radio-old-new">
@@ -144,12 +142,10 @@ const handleRadioChange = (event) => {
               </div>
               <label>MLC(Medico Legal Case)</label>
             </div>
-
             <div className="flex-containes">
               <label for="refered">Refered By:</label>
               <input type="text" name="refered"  onChange={onChangeHandler}></input>
             </div>
-
             {showPatientIdInput && (
               <div className="flex-containes">
                 <label for="oldpatient">Old Patient Id:</label>
@@ -166,8 +162,7 @@ const handleRadioChange = (event) => {
         </form>
       </div>
     </div>
-  );
+    </div>
+   )
 }
-
 export default PatientEntryForm;
-
