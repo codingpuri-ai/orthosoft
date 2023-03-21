@@ -18,9 +18,9 @@ export default function MaterialUiAccordion() {
           <Typography>OPD Patient Details</Typography>
         </AccordionSummary>
         <AccordionDetails>
-            <Link id='sidebarLinks' to="patient-entry-form">Patient Entry Form</Link><br/>
-            <Link id='sidebarLinks' to="patient-tests-form">Patient Tests Form</Link><br/>
-            <Link id='sidebarLinks' to="patient-information">Patient Information</Link>
+            <Link id='sidebarLinks' to="/patient-entry-form">Patient Entry Form</Link><br/>
+            <Link id='sidebarLinks' to="/patient-tests-form">Patient Tests Form</Link><br/>
+            <Link id='sidebarLinks' to="/patient-information">Patient Information</Link>
         </AccordionDetails>
       </Accordion>
       <Accordion className="accordian2">
