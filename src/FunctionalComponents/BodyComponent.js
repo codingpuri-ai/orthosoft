@@ -4,6 +4,7 @@ import PatientEntryForm from './PatientEntryForm';
 import PatientTestsForm from './PatientTestsForm';
 import PatientInformation from './PatientInformation';
 import PatientTestTable from './PatientTestTable';
+import BillInvoiceComponent from "./BillInvoiceComponent"
 const BodyComponent = () => {
   return (
     <div className='bodyDiv'>
@@ -13,6 +14,7 @@ const BodyComponent = () => {
         <Route path='/patient-tests-form' element={<PatientTestsForm/>}/>
         <Route path='/patient-information' element={<PatientInformation/>}/>
         <Route path='/patienttesttable/:id' element={<PatientTestTable/>}/>
+        <Route path='/bill' element={<BillInvoiceComponent/>}/>
       </Routes>
     </div>
   )

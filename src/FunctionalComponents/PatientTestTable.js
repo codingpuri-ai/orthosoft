@@ -58,7 +58,7 @@ export default function PatientTestTable() {
               <StyledTableCell align="right">{row.Physiotherapy && row.Physiotherapy.map(physiotherapy=>{return <span>{physiotherapy.type}</span>})}</StyledTableCell>
               <StyledTableCell align="right">{row.total}</StyledTableCell>
               <StyledTableCell align="right">{row.total-row.amountPaid}</StyledTableCell>
-              <StyledTableCell align="right">{user === "Doctor" ? <Link>Generate Bill</Link> : <Link>Print Bill</Link>}</StyledTableCell>
+              <StyledTableCell align="right">{user === "Doctor" ? <Link to="/bill">Generate Bill</Link> : <Link>Print Bill</Link>}</StyledTableCell>
 
             </StyledTableRow>
           ))}
