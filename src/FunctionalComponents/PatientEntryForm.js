@@ -24,11 +24,7 @@ const onChangeHandler =(e)=>{
     [e.target.name]:e.target.value,
   });
 };
-<<<<<<< HEAD
  
-=======
- console.log(saveData);
->>>>>>> 2875a253da64918a81cd7fd8075135e617cf48d1
 const handleRadioChange = (event) => {
     const value = event.target.value;
     setSaveData({
