@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Link } from 'react-router-dom';
-import { rows } from './dummydata';
+import {DummyPatientInfo} from "./DummyPatientInfo" 
 import { styled } from '@mui/material/styles';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -38,9 +38,9 @@ const PatientInformation = () => {
           </TableRow>
         </TableHead>
         <TableBody className='Main-Table-Table-Body'>
-          {rows.map((row) => (
+          {DummyPatientInfo.map((row) => (
             <StyledTableRow key={row.id} className='Main-Table-Styled-Table-Row'>
-              <StyledTableCell><Link to='PatientId'>{row.id}</Link></StyledTableCell>
+              <StyledTableCell><Link to={`/patienttesttable/${row.id}`}>{row.id}</Link></StyledTableCell>
               <StyledTableCell align="left">{row.name}</StyledTableCell>
               <StyledTableCell align="left">{row.mobile}</StyledTableCell>
               <StyledTableCell align="left">{row.aadhar}</StyledTableCell>

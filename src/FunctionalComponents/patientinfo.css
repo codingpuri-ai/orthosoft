@@ -41,7 +41,7 @@
 
 
 .Main-Table {
-  margin: 20px;
+  max-height: 75vh;
    }
    
 .Main-Table-Table-Body .Main-Table-Styled-Table-Row{
