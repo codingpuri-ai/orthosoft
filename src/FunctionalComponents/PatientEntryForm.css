@@ -37,11 +37,11 @@
     flex-wrap: wrap;
 }
 
-.flex-fields .flex-containes {
+.flex-fields .flex-c    ontaines {
     display: flex;
     width: calc(100% / 3 - 10px);
     flex-direction: column;
-    margin: 20px 0;
+    margin: 20px 2px;
 }
 
 .flex-containes label,

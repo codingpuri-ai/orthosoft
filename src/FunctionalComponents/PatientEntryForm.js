@@ -18,18 +18,24 @@ const PatientEntryForm = () => {
     mlc:'',
   });
 const onChangeHandler =(e)=>{
-  setSaveData((preState)=>({
-    ...preState,
+  console.log(e);
+  setSaveData({
+    ...saveData,
     [e.target.name]:e.target.value,
-  }));
+  });
 };
- console.log(saveData);
+ 
 const handleRadioChange = (event) => {
     const value = event.target.value;
-    setShowPatientIdInput(value === "yes");
-    if (value === "yes") {
+    setSaveData({
+      ...saveData,
+      [event.target.name] : event.target.value
+    })
+    if (value === "yes" && event.target.name === "oldNew") {
+      setShowPatientIdInput(true);
       document.getElementById("adharNumber").setAttribute("disabled", true);
-    } else {
+    } else if(value === "no" && event.target.name === "oldNew"){
+      setShowPatientIdInput(false);
       document.getElementById("adharNumber").removeAttribute("disabled");
     }
   };
@@ -104,7 +110,7 @@ const handleRadioChange = (event) => {
                     id="radio-2"
                     name="oldNew"
                     value="no"
-                    onChange={handleRadioChange}
+                    onChange={(e)=>handleRadioChange(e)}
                   />
                   <label for="radio-2" className="yesno">
                     No
@@ -121,7 +127,7 @@ const handleRadioChange = (event) => {
                     id="radio-3"
                     name="mlc"
                     value="yes"
-                    onChange={onChangeHandler}
+                    onChange={(e)=>handleRadioChange(e)}
                   />
                   <label for="radio-3" className="yes-mlc-no">
                     yes
@@ -133,7 +139,7 @@ const handleRadioChange = (event) => {
                     id="radio-4"
                     name="mlc"
                     value="no"
-                    onChange={onChangeHandler}
+                    onChange={(e)=>handleRadioChange(e)}
                   />
                   <label for="radio-4" className="yes-mlc-no">
                     No
