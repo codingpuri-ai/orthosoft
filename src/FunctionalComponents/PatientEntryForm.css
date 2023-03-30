@@ -37,7 +37,7 @@
     flex-wrap: wrap;
 }
 
-.flex-fields .flex-c    ontaines {
+.flex-fields .flex-containes {
     display: flex;
     width: calc(100% / 3 - 10px);
     flex-direction: column;
@@ -52,7 +52,8 @@
     text-align: left;
 }
 
-.flex-containes input ,.selectgender{
+.flex-containes input,
+.selectgender {
     outline: none;
     font-size: 16spx;
     font-weight: 400;
@@ -65,6 +66,7 @@
     box-shadow: 0px 0px 10px #c5c5c5;
     border: none;
 }
+
 .form-action {
     font: inherit;
     cursor: pointer;
@@ -90,5 +92,3 @@
     flex-direction: column;
     justify-content: space-around;
 }
-
-  

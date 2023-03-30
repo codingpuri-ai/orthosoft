@@ -1,20 +1,20 @@
 import React from 'react'
-import { Routes,Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import PatientEntryForm from './PatientEntryForm';
-import PatientTestsForm from './PatientTestsForm';
 import PatientInformation from './PatientInformation';
 import PatientTestTable from './PatientTestTable';
 import BillInvoiceComponent from "./BillInvoiceComponent"
+import PatientTestForm from './PatientTestForm/PatientTestForm';
 const BodyComponent = () => {
   return (
     <div className='bodyDiv'>
       <Routes>
-        <Route path='/' element={<img src='./images/doc.png'/> }/>
-        <Route path='/patient-entry-form' element={<PatientEntryForm/>}/>
-        <Route path='/patient-tests-form' element={<PatientTestsForm/>}/>
-        <Route path='/patient-information' element={<PatientInformation/>}/>
-        <Route path='/patienttesttable/:id' element={<PatientTestTable/>}/>
-        <Route path='/bill' element={<BillInvoiceComponent/>}/>
+        <Route path='/' element={<img src='./images/doc.png' alt='doctor' />} />
+        <Route path='/patient-entry-form' element={<PatientEntryForm />} />
+        <Route path='/patient-tests-form' element={<PatientTestForm />} />
+        <Route path='/patient-information' element={<PatientInformation />} />
+        <Route path='/patienttesttable/:id' element={<PatientTestTable />} />
+        <Route path='/bill/:id' element={<BillInvoiceComponent />} />
       </Routes>
     </div>
   )

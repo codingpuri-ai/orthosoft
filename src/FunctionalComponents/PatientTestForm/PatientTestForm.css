@@ -1,0 +1,201 @@
+.patient-test-form-main-container {
+  padding: 0 20px;
+  font-family: Arial, sans-serif;
+  max-width: 1200px;
+  height: auto;
+  background-color: #ffffff;
+}
+
+.patient-test-form-header {
+  background-color: #dcdcdc;
+  margin: 0;
+  padding: 0px 20px;
+}
+
+.patient-test-form-header h2 {
+  margin-bottom: 20px;
+  padding: 20px 0;
+  margin-top: 0;
+}
+
+.patient-test-form,
+.patient-test-form-contain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.patient-test-form-contain {
+  justify-content: space-between;
+}
+
+.patient-test-form-items,
+.patient-test-form-item {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+
+}
+
+.patient-test-form-item2 {
+  margin-top: 10px;
+}
+
+.patient-test-form-item2,
+.patient-test-form-item3,
+.patient-test-form-item4 {
+  padding: 2px 18px;
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.25);
+}
+
+.patient-test-form-item3 {
+  margin-top: 76px;
+  height: 200px;
+}
+
+.patient-test-form-item4 {
+  height: 70px;
+}
+
+.patient-test-form-items {
+  width: 280px;
+  padding: 20px;
+}
+
+.patient-test-form label {
+  font-size: 16px;
+  font-weight: 450;
+  margin-bottom: 10px;
+}
+
+/* Xray input */
+.manual-type-input {
+  flex-wrap: wrap;
+  flex-direction: row;
+}
+
+.manual-type-input label {
+  width: 100%;
+}
+
+.manual-type-input #x-ray,
+#injection {
+  width: 100%;
+}
+
+.patient-test-form-item2 {
+  height: 200px;
+}
+
+.patient-test-form input[type="text"],
+.patient-test-form-items select {
+  border: none;
+  border-radius: 5px;
+  padding: 10px;
+  font-size: 16px;
+  margin-bottom: 10px;
+  box-shadow: inset 0px 0px 5px rgba(0, 0, 0, 0.1);
+}
+
+.patient-test-form input[type="number"] {
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  padding: 10px 5px;
+  max-width: 48px;
+  box-shadow: inset 0px 0px 5px rgba(0, 0, 0, 0.1);
+  display: inline;
+}
+
+.patient-test-form-items button {
+  all: unset;
+  text-align: center;
+  border-radius: 16px;
+  font-size: 14px;
+  padding: 10px;
+  max-width: 60px;
+  border: 1px solid black;
+  margin: auto;
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.25);
+}
+
+.patient-test-form-items button:hover {
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.75) inset;
+  cursor: pointer;
+}
+
+.patient-test-form-id {
+  width: 100%;
+}
+
+.patient-test-form-id label {
+  display: block;
+}
+
+.patient-test-form-items input[type="text"]:focus,
+.patient-test-form-items select:focus {
+  outline: none;
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2);
+}
+
+.patient-test-form-items textarea {
+  border: none;
+  border-radius: 5px;
+  padding: 10px;
+  font-size: 16px;
+  height: 80px;
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.25);
+}
+
+/* plaster option selected css */
+.xray-option-selected {
+  list-style: none;
+  padding: 5px;
+  margin: 0;
+  margin-bottom: 10px;
+}
+
+.xray-option-selected li {
+  display: inline-block;
+  background-color: #dcdcdc;
+  font-size: 10px;
+  padding: 3px 5px;
+  border-radius: 5px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.xray-option-selected li:hover {
+  background-color: #c0c0c0;
+}
+
+/* plaster type options css */
+.xray-type-option {
+  width: 50%;
+  margin: 0;
+  padding: 0;
+}
+
+.xray-type-option li {
+  padding: 5px 10px;
+  border-radius: 5px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+
+/* .patient-test-form-items input[type="submit"] {
+  background-color: #4caf50;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.patient-test-form-items input[type="submit"]:hover {
+  background-color: #3e8e41;
+} */
