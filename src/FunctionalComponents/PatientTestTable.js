@@ -8,25 +8,25 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import { DummyTestInfo } from './DummyTestInfo';
-import { Link , useParams} from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 
 
 const StyledTableCell = styled(TableCell)(() => ({
-  
+
 }));
 
 const StyledTableRow = styled(TableRow)(() => ({
-  
+
 }));
 
 const rows = DummyTestInfo;
-const user="Doctor"
+const user = "Doctor"
 
 export default function PatientTestTable() {
   const params = useParams();
 
   return (
-    
+
     <TableContainer component={Paper} className="MaterialUiTable2">
       {console.log(params)}
       <Table aria-label="customized table">
@@ -45,20 +45,20 @@ export default function PatientTestTable() {
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows[parseInt(params.id)-1].map((row) => (
+          {rows[parseInt(params.id) - 1].map((row) => (
             <StyledTableRow key={row.date}>
               <StyledTableCell component="th" scope="row">
                 {row.date}
               </StyledTableCell>
-              <StyledTableCell align="right">{row.Xray && row.Xray.map(xray=>{return <span>{xray.type}</span> })}</StyledTableCell>
+              <StyledTableCell align="right">{row.Xray && row.Xray.map(xray => { return <span>{xray.type}</span> })}</StyledTableCell>
               <StyledTableCell align="right">{row.Plaster.type}</StyledTableCell>
-              <StyledTableCell align="right">{row.Injection && row.Injection.map(injection=>{return <span>{injection.type}</span>})}</StyledTableCell>
+              <StyledTableCell align="right">{row.Injection && row.Injection.map(injection => { return <span>{injection.type}</span> })}</StyledTableCell>
               <StyledTableCell align="right">{row.Procedure.type}</StyledTableCell>
               <StyledTableCell align="right">{row.Other.type}</StyledTableCell>
-              <StyledTableCell align="right">{row.Physiotherapy && row.Physiotherapy.map(physiotherapy=>{return <span>{physiotherapy.type}</span>})}</StyledTableCell>
+              <StyledTableCell align="right">{row.Physiotherapy && row.Physiotherapy.map(physiotherapy => { return <span>{physiotherapy.type}</span> })}</StyledTableCell>
               <StyledTableCell align="right">{row.total}</StyledTableCell>
-              <StyledTableCell align="right">{row.total-row.amountPaid}</StyledTableCell>
-              <StyledTableCell align="right">{user === "Doctor" ? <Link to="/bill">Generate Bill</Link> : <Link>Print Bill</Link>}</StyledTableCell>
+              <StyledTableCell align="right">{row.total - row.amountPaid}</StyledTableCell>
+              <StyledTableCell align="right">{user === "Doctor" ? <Link to={`/bill/${params.id}`}>Generate Bill</Link> : <Link>Print Bill</Link>}</StyledTableCell>
 
             </StyledTableRow>
           ))}
