@@ -2,58 +2,51 @@ import React, { useState } from 'react'
 import './PatientTestForm.css'
 
 
-
-//dumm plaster type array
-const dummXrayType = ['one', 'two', 'three', 'four/five'];
-const dummyPhisiotherapy = ['one', 'two']
-
 const PatientTestForm = () => {
-  //For plaster
-  const [XrayArray, setXrayArray] = useState(dummXrayType)
-  const [newArray, setNewArray] = useState([])
-  const removeInputFields = (index) => {
-    let rows = [...XrayArray]
-    let newArray2 = newArray;
-    newArray2.push(rows[index]);
-    rows.splice(index, 1);
-    setNewArray(newArray2)
-    setXrayArray(rows)
-  }
-  const handleRemoveItem = (index) => {
-    const item = newArray.splice(index, 1)[0];
-
-    const originalIndex = dummXrayType.indexOf(item);
-    const copy = [...XrayArray];
-    copy.splice(originalIndex, 0, item);
-    setXrayArray(copy);
+  //for xray and injection
+  const [testObject, setTestObject] = useState({});
+  const setTestObjectMethod = (param) => {
+    const element = document.getElementById(param);
+    if (!element) {
+      return;
+    }
+    const type = element.value;
+    const price = document.getElementById(`${param}-price`).value;
+    setTestObject((prevState) => ({
+      ...prevState,
+      [param]: Array.isArray(prevState[param]) ? [...prevState[param], { type, price }] : [{ type, price }],
+    }));
+  };
+  const removeItem = (index, param) => {
+    setTestObject((prevState) => ({
+      ...prevState,
+      [param]: prevState[param].filter((_, i) => i !== index),
+    }));
   };
 
-  //for phisotherapy
-  const [PhysiotherapyArray, setPhysiotherapyArray] = useState(dummyPhisiotherapy)
-  const [newPhisotherapy, setNewPhisotherapy] = useState([])
-  const removePhisotherapy = (index) => {
-    let rows = [...PhysiotherapyArray]
-    let newArray2 = newPhisotherapy;
-    newArray2.push(rows[index]);
-    rows.splice(index, 1);
-    setNewPhisotherapy(newArray2)
-    setPhysiotherapyArray(rows)
-  }
-  const handleRemovePhisotherapy = (index) => {
-    const item = newPhisotherapy.splice(index, 1)[0];
 
-    const originalIndex = dummyPhisiotherapy.indexOf(item);
-    const copy = [...PhysiotherapyArray];
-    copy.splice(originalIndex, 0, item);
-    setPhysiotherapyArray(copy);
+  const onSubmitHandler = (e) => {
+    const patientId = document.getElementById('patient-id').value;
+    const plasterType = document.getElementById('plaster').value;
+    const procedureType = document.getElementById('procedure').value;
+    const otherType = document.getElementById('other').value;
+
+    setTestObject((prevState) => ({
+      ...prevState,
+      id: patientId,
+      plaster: { type: plasterType, price: 500 },
+      procedure: { type: procedureType, price: parseFloat(document.getElementById('procedure-price').value) },
+      other: { type: otherType, price: parseFloat(document.getElementById('other-price').value) },
+    }));
   };
+
 
   return (
     <>
-      <div className='patient-test-form-header'>
-        <h2>Patient Test Form</h2>
-      </div>
       <div className='patient-test-form-main-container'>
+        <div className='patient-test-form-header'>
+          <h2>Patient Test Form</h2>
+        </div>
         <form>
           <div className="patient-test-form">
             <div className='patient-test-form-id'>
@@ -63,34 +56,42 @@ const PatientTestForm = () => {
             <div className='patient-test-form-contain'>
               <div className="patient-test-form-items ">
                 <div className='patient-test-form-item manual-type-input'>
-                  <label htmlFor='x-ray'>X-Ray:</label>
-                  <input type='text' id='x-ray' placeholder='Type' />
-                  <input type='number' placeholder='Price' />
-                  <button type='button'>Submit</button>
+                  <label htmlFor='xray'>X-Ray:</label>
+                  <input type='text' id='xray' placeholder='Manual Type' />
+                  <input type='number' id="xray-price" placeholder='Price' name='price' />
+                  <button type='button' onClick={() => setTestObjectMethod('xray')}>Add+</button>
                 </div>
                 <div className='patient-test-form-item2'>
-                  <p>for manually typed output</p>
+                  <ol>
+                    {testObject && testObject.xray && testObject.xray.map((item, index) => {
+                      return (
+                        <li key={index}>
+                          {item.type}
+                          <button type='button' className='remove-item' onClick={() => removeItem(index, "xray")}>Remove</button>
+                        </li>
+                      )
+                    })}
+                  </ol>
                 </div>
               </div>
 
               <div className="patient-test-form-items">
                 <div className='patient-test-form-item'>
                   <label>Plaster:</label>
-                  <ul className='xray-option-selected'>
-                    {newArray && newArray.map((item, index) => {
-                      return (
-                        <li key={index} onClick={() => handleRemoveItem(index)}>{item}</li>
-                      )
-                    })}
-                  </ul>
+                  <select id='plaster'>
+                    <option>Select Type</option>
+                    <option>POP</option>
+                    <option>Resin</option>
+                    <option>Fiber</option>
+                    <option>Slab/Cast</option>
+                  </select>
                 </div>
                 <div className='patient-test-form-item3'>
                   <ol className='xray-type-option'>
-                    {XrayArray && XrayArray.map((item, index) => {
-                      return (
-                        <li key={index} onClick={() => removeInputFields(index)}>{item}</li>
-                      )
-                    })}
+                    <li>POP</li>
+                    <li>Resin</li>
+                    <li>Fiber</li>
+                    <li>Slab/Cast</li>
                   </ol>
                 </div >
               </div>
@@ -98,49 +99,56 @@ const PatientTestForm = () => {
               <div className="patient-test-form-items">
                 <div className='patient-test-form-item manual-type-input' >
                   <label htmlFor='injection'>Injection:</label>
-                  <input type='text' id='injection' placeholder='Type' />
-                  <input type='number' placeholder='Price' />
-                  <button type='button'>Submit</button>
+                  <input type='text' id='injection' placeholder='Manual Type' />
+                  <input type='number' id='injection-price' placeholder='Price' />
+                  <button type='button' onClick={() => setTestObjectMethod('injection')}>Add+</button>
                 </div>
                 <div className='patient-test-form-item2'>
-                  <p>for manually typed output</p>
-                </div>
-              </div>
-
-              <div className="patient-test-form-items">
-                <label>Procedure:</label>
-                <textarea />
-              </div>
-
-              <div className="patient-test-form-items">
-                <label>Other:</label>
-                <textarea />
-              </div>
-
-              <div className="patient-test-form-items">
-                <div className='patient-test-form-item'>
-                  <label>Physiotherapy:</label>
-                  <ul className='xray-option-selected'>
-                    {newPhisotherapy && newPhisotherapy.map((item, index) => {
+                  <ol>
+                    {testObject && testObject.injection && testObject.injection.map((item, index) => {
                       return (
-                        <li key={index} onClick={() => handleRemovePhisotherapy(index)}>{item}</li>
-                      )
-                    })}
-                  </ul>
-                </div>
-                <div className='patient-test-form-item4'>
-                  <ol className='xray-type-option'>
-                    {PhysiotherapyArray && PhysiotherapyArray.map((item, index) => {
-                      return (
-                        <li key={index} onClick={() => removePhisotherapy(index)}>{item}</li>
+                        <li key={index}>
+                          {item.type}
+                          <button type='button' className='remove-item' onClick={() => removeItem(index, "injection")}>Remove</button>
+                        </li>
                       )
                     })}
                   </ol>
                 </div>
               </div>
 
+              <div className="patient-test-form-items">
+                <label>Procedure:</label>
+                <textarea id='procedure' />
+                <input type='number' id='procedure-price' placeholder='price' />
+              </div>
+
+              <div className="patient-test-form-items">
+                <label>Other:</label>
+                <textarea id='other' />
+                <input type='number' id='other-price' placeholder='price' />
+              </div>
+
+              <div className="patient-test-form-items">
+                <div className='patient-test-form-item'>
+                  <label>Physiotherapy:</label>
+                  <select id='physiotherapy'>
+                    <option>Select Type</option>
+                    <option>POP</option>
+                    <option>Resin</option>
+                  </select>
+                </div>
+                <div className='patient-test-form-item4'>
+                  <ol className='xray-type-option'>
+                    <li>Traction</li>
+                    <li>IFT</li>
+                  </ol>
+                </div >
+              </div>
+
             </div>
           </div>
+          <button type='button' onClick={(e) => onSubmitHandler(e)}>Submit</button>
         </form>
       </div>
     </>
