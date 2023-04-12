@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useState, useEffect } from "react"
 import { Link } from 'react-router-dom';
 import {DummyPatientInfo} from "./DummyPatientInfo" 
 import { styled } from '@mui/material/styles';
@@ -21,6 +22,15 @@ const StyledTableRow = styled(TableRow)(({  }) => ({
 }));
 
 const PatientInformation = () => {
+
+  const [patientData, setPatientData] = useState([]);
+
+  useEffect(() => {
+    const patientData = JSON.parse(localStorage.getItem("patients"));
+    if (patientData) {
+      setPatientData(patientData);
+    }
+  }, []);
   return (
     <TableContainer component={Paper} sx={{ bgcolor: 'rgb(84, 79, 79)' }} className="Main-Table">
       <Table sx={{ minWidth: 500 }} aria-label="customized table">
@@ -38,15 +48,15 @@ const PatientInformation = () => {
           </TableRow>
         </TableHead>
         <TableBody className='Main-Table-Table-Body'>
-          {DummyPatientInfo.map((row) => (
+          {patientData.map((row) => (
             <StyledTableRow key={row.id} className='Main-Table-Styled-Table-Row'>
               <StyledTableCell><Link to={`/patienttesttable/${row.id}`}>{row.id}</Link></StyledTableCell>
-              <StyledTableCell align="left">{row.name}</StyledTableCell>
-              <StyledTableCell align="left">{row.mobile}</StyledTableCell>
-              <StyledTableCell align="left">{row.aadhar}</StyledTableCell>
+              <StyledTableCell align="left">{row.firstName}</StyledTableCell>
+              <StyledTableCell align="left">{row.mobileNumber}</StyledTableCell>
+              <StyledTableCell align="left">{row.aadharNumber}</StyledTableCell>
               <StyledTableCell align="left">{row.age}</StyledTableCell>
               <StyledTableCell align="left">{row.gender}</StyledTableCell>
-              <StyledTableCell align="left">{row.oldnew}</StyledTableCell>
+              <StyledTableCell align="left">{row.patientType}</StyledTableCell>
               <StyledTableCell align="left">{row.mlc}</StyledTableCell>
               <StyledTableCell align="left">{row.city}</StyledTableCell>
             </StyledTableRow>
