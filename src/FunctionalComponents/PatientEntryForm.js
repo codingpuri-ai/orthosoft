@@ -27,25 +27,37 @@ const onChangeHandler =(e)=>{
   }
 };
  
-const handleRadioChange = (event) => {
-    const value = event.target.value;
-    setSaveData({
-      ...saveData,
-      [event.target.name] : event.target.value
-    })
-    if (value === "yes" && event.target.name === "oldNew") {
-      setShowPatientIdInput(true);
-      document.getElementById("adharNumber").setAttribute("disabled", true);
-    } else if(value === "no" && event.target.name === "oldNew"){
-      setShowPatientIdInput(false);
-      document.getElementById("adharNumber").removeAttribute("disabled");
-    }
-  };
+// const handleRadioChange = (event) => {
+//     const value = event.target.value;
+//     setSaveData({
+//       ...saveData,
+//       [event.target.name] : event.target.value
+//     })
+//     if (value === "yes" && event.target.name === "oldNew") {
+//       setShowPatientIdInput(true);
+//       document.getElementById("adharNumber").setAttribute("disabled", true);
+//     } else if(value === "no" && event.target.name === "oldNew"){
+//       setShowPatientIdInput(false);
+//       document.getElementById("adharNumber").removeAttribute("disabled");
+//     }
+//   };
 
 const submitPatientData=()=>{
   console.log("called");
   console.log(saveData);
+  let entries = localStorage.getItem("entries") ? JSON.parse(localStorage.getItem("entries")): [];
+  if(saveData.patientType === "no"){
+   let patients = localStorage.getItem("patients") ? JSON.parse(localStorage.getItem("patients")) : [];
+   patients.push(saveData);
+   localStorage.setItem("patients",JSON.stringify(patients));
+  }
+   entries.push(saveData);
+   localStorage.setItem("entries",JSON.stringify(entries));
+   
 }
+
+
+
   return (
     <div>
     <div className="container">
