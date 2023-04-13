@@ -7,7 +7,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-import { DummyTestInfo } from './DummyTestInfo';
+import { PatientTestData } from './PatientData/PatientTestData';
 import { Link, useParams } from 'react-router-dom';
 
 
@@ -19,7 +19,7 @@ const StyledTableRow = styled(TableRow)(() => ({
 
 }));
 
-const rows = DummyTestInfo;
+const rows = PatientTestData;
 const user = "Doctor"
 
 export default function PatientTestTable() {
