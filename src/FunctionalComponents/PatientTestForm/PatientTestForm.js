@@ -1,5 +1,7 @@
 import React, { useState } from 'react'
 import './PatientTestForm.css'
+import { PatientTestData } from '../PatientData/PatientTestData';
+import { useEffect } from 'react';
 
 
 const PatientTestForm = () => {
@@ -24,8 +26,10 @@ const PatientTestForm = () => {
     }));
   };
 
-
+  
+  
   const onSubmitHandler = (e) => {
+    console.log(saveData);
     const patientId = document.getElementById('patient-id').value;
     const plasterType = document.getElementById('plaster').value;
     const procedureType = document.getElementById('procedure').value;
@@ -39,8 +43,18 @@ const PatientTestForm = () => {
       other: { type: otherType, price: parseFloat(document.getElementById('other-price').value) },
     }));
   };
+  
+  const [saveData,setSaveData]=useState();
+  useEffect(()=>{
+    setSaveData(PatientTestData);
+  })
 
-
+  const onChangeHandler =(e)=>{
+    let obj = saveData;
+    obj[e.target.name] = e.target.value;
+    setSaveData(obj);
+  }
+  
   return (
     <>
       <div className='patient-test-form-main-container'>
@@ -51,14 +65,14 @@ const PatientTestForm = () => {
           <div className="patient-test-form">
             <div className='patient-test-form-id'>
               <label htmlFor='patient-id'>Patient ID:</label>
-              <input type='text' id='patient-id' />
+              <input type='text' id='patient-id' name='id' onChange={(e)=>onChangeHandler(e)} />
             </div>
             <div className='patient-test-form-contain'>
               <div className="patient-test-form-items ">
                 <div className='patient-test-form-item manual-type-input'>
                   <label htmlFor='xray'>X-Ray:</label>
-                  <input type='text' id='xray' placeholder='Manual Type' />
-                  <input type='number' id="xray-price" placeholder='Price' name='price' />
+                  <input type='text' id='xray' placeholder='Add X-Ray' name="Xray" onChange={(e)=>onChangeHandler(e)}/>
+                  <input type='number' id="xray-price" placeholder='Price' name='XrayPrice' onChange={(e)=>onChangeHandler(e)}/>
                   <button type='button' onClick={() => setTestObjectMethod('xray')}>Add+</button>
                 </div>
                 <div className='patient-test-form-item2'>
@@ -78,7 +92,7 @@ const PatientTestForm = () => {
               <div className="patient-test-form-items">
                 <div className='patient-test-form-item'>
                   <label>Plaster:</label>
-                  <select id='plaster'>
+                  <select id='plaster' name='Plaster' onChange={(e)=>onChangeHandler(e)}>
                     <option>Select Type</option>
                     <option>POP</option>
                     <option>Resin</option>
@@ -99,8 +113,8 @@ const PatientTestForm = () => {
               <div className="patient-test-form-items">
                 <div className='patient-test-form-item manual-type-input' >
                   <label htmlFor='injection'>Injection:</label>
-                  <input type='text' id='injection' placeholder='Manual Type' />
-                  <input type='number' id='injection-price' placeholder='Price' />
+                  <input type='text' id='injection' placeholder='Add Injection' name='Injection' onChange={(e)=>onChangeHandler(e)}/>
+                  <input type='number' id='injection-price' placeholder='Price' name='InjectionPrice' onChange={(e)=>onChangeHandler(e)}/>
                   <button type='button' onClick={() => setTestObjectMethod('injection')}>Add+</button>
                 </div>
                 <div className='patient-test-form-item2'>
@@ -119,23 +133,23 @@ const PatientTestForm = () => {
 
               <div className="patient-test-form-items">
                 <label>Procedure:</label>
-                <textarea id='procedure' />
-                <input type='number' id='procedure-price' placeholder='price' />
+                <textarea id='procedure' name='Procedure' onChange={(e)=>onChangeHandler(e)}/>
+                <input type='number' id='procedure-price' placeholder='price' name="ProcedurePrice" onChange={(e)=>onChangeHandler(e)}/>
               </div>
 
               <div className="patient-test-form-items">
                 <label>Other:</label>
-                <textarea id='other' />
-                <input type='number' id='other-price' placeholder='price' />
+                <textarea id='other' name="Other" onChange={(e)=>onChangeHandler(e)}/>
+                <input type='number' id='other-price' placeholder='price' name="OtherPrice" onChange={(e)=>onChangeHandler(e)}/>
               </div>
 
               <div className="patient-test-form-items">
                 <div className='patient-test-form-item'>
                   <label>Physiotherapy:</label>
-                  <select id='physiotherapy'>
+                  <select id='physiotherapy' name="Physiotherapy" onChange={(e)=>onChangeHandler(e)}>
                     <option>Select Type</option>
-                    <option>POP</option>
-                    <option>Resin</option>
+                    <option>Traction</option>
+                    <option>IFT</option>
                   </select>
                 </div>
                 <div className='patient-test-form-item4'>
