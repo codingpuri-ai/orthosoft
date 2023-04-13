@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import shortid from 'shortid';
 import { useState }from 'react'
 import "./PatientEntryForm.css";
 import { PatientDataArray } from './PatientData/PatientDataArray';
@@ -26,6 +27,11 @@ const onChangeHandler =(e)=>{
     document.getElementById("adharNumber").removeAttribute("disabled");
   }
 };
+
+
+const CreateNewId=()=>{
+  let newID=shortid.generate();
+}
  
 // const handleRadioChange = (event) => {
 //     const value = event.target.value;
@@ -43,6 +49,9 @@ const onChangeHandler =(e)=>{
 //   };
 
 const submitPatientData=()=>{
+let obj=saveData;
+obj.id=CreateNewId();
+setSaveData(obj);
   console.log("called");
   console.log(saveData);
   let entries = localStorage.getItem("entries") ? JSON.parse(localStorage.getItem("entries")): [];
@@ -136,7 +145,7 @@ const submitPatientData=()=>{
                   </label>
                 </div>
               </div>
-              <label>Old Patient or NOT..?</label>
+              <label>Old Patient</label>
             </div>
             <div className="patient-details-radio">
               <div for="oldpatient" className="old-new-patient">
