@@ -5,7 +5,7 @@ export const PatientTestData = [
     {
       date: new Date("mm-dd-yyyy"),
       id: null,
-      Xray: [
+      xray: [
         {
           type: "",
           XrayPrice: null,
@@ -15,7 +15,7 @@ export const PatientTestData = [
         type: "",
         PlasterPrice: null,
       },
-      Injection: [
+      injection: [
         {
           type: "",
           InjectionPrice: null,

@@ -31,6 +31,7 @@ const onChangeHandler =(e)=>{
 
 const CreateNewId=()=>{
   let newID=shortid.generate();
+  return newID;
 }
  
 // const handleRadioChange = (event) => {
