@@ -1,6 +1,6 @@
 
 .Main-Table-Table-Head .Main-Table-Table-Head-Row .MuiTableCell-head {
-  background-color: #d8e3ee
+  background-color: #EAEBEC;
 }
 
 .Main-Table-Table-Head-Row th:nth-child(1) {
@@ -45,11 +45,11 @@
    }
    
 .Main-Table-Table-Body .Main-Table-Styled-Table-Row{
-  background-color:#EAEBEC;
+  background-color:#fff;
 }
 
 .Main-Table-Table-Body .Main-Table-Styled-Table-Row:hover {
-  background-color: #f5f5f5;
+  background-color: #bdbdbd;
 }
 
 .Main-Table-Styled-Table-Row {
@@ -63,6 +63,7 @@
 .Main-Table-Styled-Table-Row td:last-child {
   font-weight:lighter;
 }
+
 
 
 

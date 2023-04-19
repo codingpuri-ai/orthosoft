@@ -1,15 +1,13 @@
 .patient-test-form-main-container {
-  padding: 0 20px;
-  font-family: Arial, sans-serif;
-  max-width: 1200px;
+  width: 1150px;
   height: auto;
   background-color: #ffffff;
+  color: #354F52;
+
 }
 
 .patient-test-form-header {
-  background-color: #dcdcdc;
-  margin: 0;
-  padding: 0px 20px;
+  margin-left: 65px;
 }
 
 .patient-test-form-header h2 {
@@ -22,11 +20,11 @@
 .patient-test-form-contain {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 5px;
 }
 
 .patient-test-form-contain {
-  justify-content: space-between;
+  justify-content: space-evenly;
 }
 
 .patient-test-form-items,
@@ -45,7 +43,7 @@
 .patient-test-form-item3,
 .patient-test-form-item4 {
   padding: 2px 18px;
-  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.25);
+  box-shadow: 0px 0px 10px #c5c5c5;
 }
 
 .patient-test-form-item3 {
@@ -84,7 +82,8 @@
 }
 
 .patient-test-form-item2 {
-  height: 200px;
+  height: 150px;
+  border-radius: 5px;
 }
 
 .patient-test-form input[type="text"],
@@ -94,7 +93,7 @@
   padding: 10px;
   font-size: 16px;
   margin-bottom: 10px;
-  box-shadow: inset 0px 0px 5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 0px 10px #c5c5c5;
 }
 
 .patient-test-form input[type="number"] {
@@ -103,7 +102,7 @@
   font-size: 14px;
   padding: 10px 5px;
   max-width: 180px;
-  box-shadow: inset 0px 0px 5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 0px 10px #c5c5c5;
   display: inline;
   text-align: center;
 }
@@ -111,32 +110,34 @@
 .patient-test-form-items button {
   all: unset;
   text-align: center;
-  border-radius: 16px;
+  border-radius: 6px;
   font-size: 14px;
   padding: 10px;
   max-width: 60px;
-  border: 1px solid black;
+  border: 2px solid #354F52;
   margin: auto;
-  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.25);
+  box-shadow: 0px 0px 10px #c5c5c5;
 }
 
 .patient-test-form-items button:hover {
-  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.75) inset;
+  box-shadow: 0px 0px 10px #c5c5c5;
   cursor: pointer;
 }
 
 .patient-test-form-id {
-  width: 100%;
+  margin-left: 65px;
 }
 
 .patient-test-form-id label {
   display: block;
+  font-size: 17px;
+
 }
 
 .patient-test-form-items input[type="text"]:focus,
 .patient-test-form-items select:focus {
   outline: none;
-  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2);
+  box-shadow: 0px 0px 10px #c5c5c5;
 }
 
 .patient-test-form-items textarea {
@@ -146,7 +147,7 @@
   font-size: 16px;
   height: 60px;
   margin-bottom: 10px;
-  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.25);
+  box-shadow: 0px 0px 10px #c5c5c5;
 }
 
 /* plaster option selected css */
@@ -191,7 +192,7 @@
   all: unset;
   border-radius: 15px;
   border: 1px solid black;
-  box-shadow: 0 0 5px rgba(0, 0, 0, 0.25);
+  box-shadow: 0px 0px 10px #c5c5c5;
   padding: 2px 12px;
   margin: 0 50px;
   font-size: 10px;
@@ -211,3 +212,16 @@
 .patient-test-form-items input[type="submit"]:hover {
   background-color: #3e8e41;
 } */
+
+.testFormBtn{
+  font: inherit;
+    cursor: pointer;
+    padding: 0.5rem 3rem;
+    background-color: #f3f7f4;
+    border-radius: 5px;
+    box-shadow: 0px 0px 10px #c5c5c5;
+    border: none;
+    margin-left: 65px;
+    margin-bottom: 30px;
+    margin-top: 20px;
+}
