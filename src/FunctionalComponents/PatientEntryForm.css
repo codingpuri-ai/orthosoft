@@ -7,19 +7,18 @@
 
 .flex-personal-detail {
     text-align: left;
-    color: #085f29;
+    margin-left: 60px;
 
 }
 
 .flex-parent-container {
     position: fixed;
-    max-width: 1100px;
-    width: 100%;
+    width: 1150px;
     border-radius: 6px;
-    padding: 30px;
     background-color: #fff;
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
     justify-content: center;
+    color:#354F52;
 }
 
 .flex-parent-container form {
@@ -33,22 +32,20 @@
 .container form .flex-fields {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-evenly;
     flex-wrap: wrap;
 }
 
 .flex-fields .flex-containes {
     display: flex;
-    width: calc(100% / 3 - 10px);
+    width: 300px;
     flex-direction: column;
-    margin: 20px 2px;
+    margin-bottom: 33px;
 }
 
 .flex-containes label,
 .patient-details-radio label {
-    font-size: 16px;
-    font-weight: 500;
-    color: #085f29;
+    font-size: 17px;
     text-align: left;
 }
 
@@ -60,9 +57,8 @@
     color: #333;
     border-radius: 5px;
     border: 1px solid #aaa;
-    padding: 0 10px;
     height: 36px;
-    margin: 8px 0;
+    margin-top: 10px;
     box-shadow: 0px 0px 10px #c5c5c5;
     border: none;
 }
@@ -72,19 +68,18 @@
     cursor: pointer;
     padding: 0.5rem 3rem;
     background-color: #f3f7f4;
-    color: rgb(26, 56, 31);
-    border-radius: 15px;
-    margin-right: 1rem;
+    border-radius: 5px;
     box-shadow: 0px 0px 10px #c5c5c5;
     border: none;
-
+    margin-left: 60px;
+    margin-top: 10px;
 }
 
 .old-new-patient,
 .patient-details-radio {
     display: flex;
-    justify-content: space-around;
-    width: 30%;
+    justify-content: space-evenly;
+    width: 300px;
 }
 
 .label-radio-old-new {

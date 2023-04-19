@@ -42,7 +42,7 @@ const PatientTestForm = () => {
     <>
       <div className='patient-test-form-main-container'>
         <div className='patient-test-form-header'>
-          <h2>Patient Test Form</h2>
+          <h1>Patient Test Form</h1>
         </div>
         <form>
           <div className="patient-test-form">
@@ -127,7 +127,7 @@ const PatientTestForm = () => {
 
             </div>
           </div>
-          <button type='button'>Submit</button>
+          <button className='testFormBtn' type='button'>Submit</button>
         </form>
       </div>
     </>
