@@ -26,22 +26,19 @@ const PatientTestForm = () => {
     setSaveData((prevState) => ({
       ...prevState,
       [param]: obj[param],
-      testDate:new Date()
+      testDate:new Date().toISOString().slice(0, 10)
     }))
-    /* setSaveData(obj); */
-    console.log(saveData)
   }
   
   useEffect(()=>{
     setSaveData(patientTestData);
   },[])
-
-  // const onChangeHandler =(e)=>{
-  //   let obj = saveData;
-  //   obj[e.target.name] = e.target.value;
-  //   setSaveData(obj);
-  // }
   
+  const sendPatientsTestData = () =>{
+    let allPatientsArray = localStorage.getItem("allPatientsArray") ? JSON.parse(localStorage.getItem("allPatientsArray")) : [];
+    allPatientsArray.push(saveData);
+    localStorage.setItem("allPatientsArray", JSON.stringify(allPatientsArray));
+  }
   return (
     <>
       <div className='patient-test-form-main-container'>
@@ -118,7 +115,6 @@ const PatientTestForm = () => {
                 <textarea id='other' name="Other" onChange={()=>setMet("other")}/>
                 <input type='number' id='other-price' placeholder='price' name="OtherPrice" onChange={()=>setMet("other")}/>
               </div>
-
               <div className="patient-test-form-items">
                 <div className='patient-test-form-item'>
                   <label>Physiotherapy:</label>
@@ -131,7 +127,7 @@ const PatientTestForm = () => {
 
             </div>
           </div>
-          <button className='testFormBtn' type='button'>Submit</button>
+          <button className='testFormBtn' type='submit' onClick={()=>sendPatientsTestData()}>Submit</button>
         </form>
       </div>
     </>
