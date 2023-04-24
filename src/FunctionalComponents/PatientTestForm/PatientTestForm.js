@@ -25,7 +25,8 @@ const PatientTestForm = () => {
     }
     setSaveData((prevState) => ({
       ...prevState,
-      [param]: obj[param]
+      [param]: obj[param],
+      testDate:new Date()
     }))
     /* setSaveData(obj); */
     console.log(saveData)
@@ -35,11 +36,11 @@ const PatientTestForm = () => {
     setSaveData(patientTestData);
   },[])
 
-  const onChangeHandler =(e)=>{
-    let obj = saveData;
-    obj[e.target.name] = e.target.value;
-    setSaveData(obj);
-  }
+  // const onChangeHandler =(e)=>{
+  //   let obj = saveData;
+  //   obj[e.target.name] = e.target.value;
+  //   setSaveData(obj);
+  // }
   
   return (
     <>
