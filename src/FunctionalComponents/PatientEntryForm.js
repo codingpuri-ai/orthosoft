@@ -8,7 +8,7 @@ import { PatientDataObject } from './PatientData/PatientData';
 const PatientEntryForm = () => {
   const [showPatientIdInput, setShowPatientIdInput] = useState(false);
   const [saveData, setSaveData] = useState();
-  const [newPatient, setNewPatient] = useState();
+  const [oldPatient, setOldPatient] = useState();
   useEffect(() => {
     setSaveData(PatientDataObject);
   }, [])
@@ -19,7 +19,7 @@ const PatientEntryForm = () => {
     if (!isPatientType)
       obj[e.target.name] = e.target.value;
     else
-    setNewPatient(e.target.value);
+    setOldPatient(e.target.value);
     setSaveData(obj);
     setShowPatientIdInput(e.target.value === "yes" && isPatientType ? true : false);
   };
@@ -34,8 +34,7 @@ const PatientEntryForm = () => {
     obj.id = !obj.id ? CreateNewId() : obj.id;
     setSaveData(obj);
     let entries = localStorage.getItem("entries") ? JSON.parse(localStorage.getItem("entries")) : [];
-    console.log(newPatient);
-    if (newPatient === "no") {
+    if (oldPatient === "no") {
       let patients = localStorage.getItem("patients") ? JSON.parse(localStorage.getItem("patients")) : [];
       patients.push(saveData);
       localStorage.setItem("patients", JSON.stringify(patients));
@@ -151,7 +150,7 @@ const PatientEntryForm = () => {
             <button type="button" className="form-action">
               Back
             </button>
-            <button type="button" className="form-action" onClick={() => submitPatientData()}>
+            <button type="submit" className="form-action" onClick={() => submitPatientData()}>
               Submit
             </button>
           </form>
