@@ -7,7 +7,7 @@ import { patientTestData } from '../PatientData/patientTestDataNew';
 const plasterArray = ['Select Type',"POP",'RESIN','FIBER','SLAB/CHEST'];
 const physiotherapy = ['Select Type',"TRACTION",'IFT'];
 const PatientTestForm = () => {
-
+  const [saveData,setSaveData]=useState();
   const removeItem = (index, param) => {
     setSaveData((prevState) => ({
       ...prevState,
@@ -23,14 +23,17 @@ const PatientTestForm = () => {
     } else {
       obj[param] = document.getElementById(param).value;
     }
-    setSaveData(obj);
-    console.log(saveData.xray)
+    setSaveData((prevState) => ({
+      ...prevState,
+      [param]: obj[param]
+    }))
+    /* setSaveData(obj); */
+    console.log(saveData)
   }
   
-  const [saveData,setSaveData]=useState();
   useEffect(()=>{
     setSaveData(patientTestData);
-  })
+  },[])
 
   const onChangeHandler =(e)=>{
     let obj = saveData;
@@ -68,7 +71,7 @@ const PatientTestForm = () => {
                         </li>
                       )
                     })}
-                  </ol>
+                  </ol> 
                 </div>
               </div>
 
@@ -91,7 +94,7 @@ const PatientTestForm = () => {
                 </div>
                 <div className='patient-test-form-item2'>
                   <ol>
-                    {saveData && saveData.injection.map((item, index) => {
+                    {saveData && saveData.injection && saveData.injection.map((item, index) => {
                       return (
                         <li key={index}>
                           {item.type}
